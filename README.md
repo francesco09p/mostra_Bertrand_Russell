@@ -32,19 +32,6 @@ mostra-russell/
 
 ---
 
-## 3. Come pubblicare la mostra su GitHub Pages
-
-1. Estrai il contenuto dell'archivio ZIP sul tuo computer.
-2. Accedi a GitHub e crea un nuovo repository **pubblico** (es. `mostra-russell`).
-3. Clicca su **Add file → Upload files** e trascina all'interno del repository tutti i file e le cartelle contenuti dentro `mostra-russell/` (`index.html`, `style.css`, `app.js`, `contenuti.json`, `editor.html`, `README.md`, `immagini/`, `video/`).
-4. Clicca **Commit changes** per salvare.
-5. Vai su **Settings → Pages** nel menu del repository.
-6. Alla voce **Build and deployment → Branch**, seleziona `main` e la cartella `/ (root)`, poi clicca **Save**.
-7. Attendi 1–2 minuti: la mostra sarà online all'indirizzo:
-   `https://TUO-UTENTE.github.io/mostra-russell/`
-
----
-
 ## 4. Come gestire i contenuti senza toccare il codice
 
 ### Metodo consigliato: usare la pagina `editor.html`
