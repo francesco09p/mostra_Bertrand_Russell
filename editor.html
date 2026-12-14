@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor Contenuti – Mostra Bertrand Russell</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 60px;
+      background: #f4f2ec;
+      color: #1f2328;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.7rem; }
+    .subtitle { margin: 0 0 22px; color: #5b616a; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+      padding: 14px;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #e2dfd7;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid #e2dfd7;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+    .panel h2 { margin: 0 0 14px; font-size: 1.18rem; }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin: 12px 0 4px;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c9cdd3;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.95rem;
+    }
+    textarea { min-height: 105px; resize: vertical; }
+    .hint {
+      font-size: 0.8rem;
+      color: #636972;
+      margin: 4px 0 0;
+    }
+    .video-badge {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #edf4ff;
+      color: #1f4e8c;
+    }
+    button, .file-label {
+      appearance: none;
+      border: 1px solid #c9cdd3;
+      background: #ffffff;
+      color: #1f2328;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button.primary {
+      background: #2d3a4b;
+      color: #ffffff;
+      border-color: #2d3a4b;
+    }
+    button.success {
+      background: #236446;
+      color: #ffffff;
+      border-color: #236446;
+    }
+    button.danger {
+      background: #fff3f3;
+      color: #a12626;
+      border-color: #e4b4b4;
+    }
+    button.small { padding: 5px 9px; font-size: 0.8rem; }
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .item-card {
+      border: 1px solid #e2dfd7;
+      border-radius: 10px;
+      padding: 12px;
+      background: #faf9f6;
+    }
+    .item-card.editing {
+      border-color: #2d3a4b;
+      background: #f0f4f8;
+    }
+    .item-meta {
+      font-size: 0.8rem;
+      color: #8b5a2b;
+      font-weight: 700;
+    }
+    .item-title {
+      font-weight: 700;
+      margin: 2px 0 4px;
+    }
+    .item-tags {
+      font-size: 0.8rem;
+      color: #5b616a;
+      margin-bottom: 8px;
+    }
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    #status-msg {
+      margin-left: auto;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #236446;
+      align-self: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Editor contenuti della mostra</h1>
+    <p class="subtitle">Aggiungi, modifica, riordina o elimina le opere senza scrivere codice, poi scarica o copia il file <strong>contenuti.json</strong>.</p>
+
+    <div class="toolbar">
+      <button id="btn-download" class="success" type="button">⬇ Scarica contenuti.json</button>
+      <button id="btn-copy" class="primary" type="button">📋 Copia JSON negli appunti</button>
+      <label class="file-label" style="margin:0;">
+        📂 Importa contenuti.json
+        <input id="file-import" type="file" accept=".json,application/json" style="display:none;">
+      </label>
+      <span id="status-msg"></span>
+    </div>
+
+    <div class="layout">
+      <!-- Modulo opera -->
+      <section class="panel">
+        <h2 id="form-heading">Aggiungi nuova opera</h2>
+        <form id="opera-form">
+          <label for="f-titolo">Titolo dell'opera *</label>
+          <input id="f-titolo" type="text" required placeholder="Es. Il paradosso di Russell">
+
+          <label for="f-anno">Anno o periodo *</label>
+          <input id="f-anno" type="text" required placeholder="Es. 1901 oppure 1910–1913">
+
+          <label for="f-sala">Nome della sala (opzionale)</label>
+          <input id="f-sala" type="text" placeholder="Es. Sala 1 – Logica e Matematica">
+          <p class="hint">Le opere consecutive con la stessa sala stanno nello stesso ambiente; cambiando nome si crea automaticamente un arco divisorio.</p>
+
+          <label for="f-testo">Testo descrittivo *</label>
+          <textarea id="f-testo" required placeholder="Scrivi 2–3 frasi chiare e informative..."></textarea>
+
+          <label for="f-immagine">Nome del file immagine (opzionale)</label>
+          <input id="f-immagine" type="text" placeholder="Es. paradosso.jpg">
+          <p class="hint">Carica il file nella cartella <code>immagini/</code> su GitHub. Se lasci vuoto, la mostra mostra un segnaposto automatico.</p>
+
+          <label for="f-video">Video: link YouTube, Vimeo oppure nome file MP4 (opzionale)</label>
+          <input id="f-video" type="text" placeholder="Es. https://youtu.be/... oppure intervista.mp4">
+          <div id="video-detect"></div>
+          <p class="hint">Se usi un file MP4, caricalo nella cartella <code>video/</code> su GitHub.</p>
+
+          <div class="form-actions">
+            <button id="btn-save" class="primary" type="submit">Aggiungi alla mostra</button>
+            <button id="btn-cancel" type="button" style="display:none;">Annulla modifica</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Elenco opere -->
+      <section class="panel">
+        <h2>Opere nella mostra (<span id="count-opere">0</span>)</h2>
+        <div id="item-list" class="item-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    let data = {
+      titoloMostra: "Bertrand Russell (1872–1970)",
+      opere: []
+    };
+    let editingIndex = -1;
+
+    const form = document.getElementById('opera-form');
+    const fTitolo = document.getElementById('f-titolo');
+    const fAnno = document.getElementById('f-anno');
+    const fSala = document.getElementById('f-sala');
+    const fTesto = document.getElementById('f-testo');
+    const fImmagine = document.getElementById('f-immagine');
+    const fVideo = document.getElementById('f-video');
+    const videoDetect = document.getElementById('video-detect');
+    const formHeading = document.getElementById('form-heading');
+    const btnSave = document.getElementById('btn-save');
+    const btnCancel = document.getElementById('btn-cancel');
+    const itemList = document.getElementById('item-list');
+    const countOpere = document.getElementById('count-opere');
+    const statusMsg = document.getElementById('status-msg');
+
+    // Tenta il caricamento automatico di contenuti.json (funziona su GitHub Pages)
+    fetch('contenuti.json', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : Promise.reject()))
+      .then((json) => {
+        if (json && Array.isArray(json.opere)) {
+          data = json;
+          renderList();
+          showStatus('Caricato contenuti.json attuale');
+        }
+      })
+      .catch(() => {
+        renderList();
+      });
+
+    function showStatus(msg) {
+      statusMsg.textContent = msg;
+      setTimeout(() => {
+        if (statusMsg.textContent === msg) statusMsg.textContent = '';
+      }, 3500);
+    }
+
+    function updateVideoBadge() {
+      const val = fVideo.value.trim();
+      if (!val) {
+        videoDetect.innerHTML = '';
+        return;
+      }
+      if (/youtube\.com|youtu\.be/i.test(val)) {
+        videoDetect.innerHTML = '<span class="video-badge">Riconosciuto: video YouTube</span>';
+      } else if (/vimeo\.com/i.test(val)) {
+        videoDetect.innerHTML = '<span class="video-badge">Riconosciuto: video Vimeo</span>';
+      } else if (/\.mp4$/i.test(val)) {
+        videoDetect.innerHTML = '<span class="video-badge">Riconosciuto: file locale MP4 (in video/)</span>';
+      } else {
+        videoDetect.innerHTML = '<span class="video-badge" style="background:#fff4e5;color:#8a4b00;">Verifica: inserisci un link YouTube/Vimeo o un file .mp4</span>';
+      }
+    }
+
+    fVideo.addEventListener('input', updateVideoBadge);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entry = {
+        titolo: fTitolo.value.trim(),
+        anno: fAnno.value.trim(),
+        sala: fSala.value.trim(),
+        testo: fTesto.value.trim(),
+        immagine: fImmagine.value.trim(),
+        video: fVideo.value.trim()
+      };
+
+      if (editingIndex >= 0) {
+        data.opere[editingIndex] = entry;
+        showStatus('Opera aggiornata! Ricorda di scaricare contenuti.json');
+      } else {
+        data.opere.push(entry);
+        showStatus('Opera aggiunta! Ricorda di scaricare contenuti.json');
+      }
+
+      resetForm();
+      renderList();
+    });
+
+    btnCancel.addEventListener('click', resetForm);
+
+    function resetForm() {
+      editingIndex = -1;
+      form.reset();
+      videoDetect.innerHTML = '';
+      formHeading.textContent = 'Aggiungi nuova opera';
+      btnSave.textContent = 'Aggiungi alla mostra';
+      btnCancel.style.display = 'none';
+      renderList();
+    }
+
+    function startEdit(idx) {
+      const op = data.opere[idx];
+      editingIndex = idx;
+      fTitolo.value = op.titolo || '';
+      fAnno.value = op.anno || '';
+      fSala.value = op.sala || '';
+      fTesto.value = op.testo || '';
+      fImmagine.value = op.immagine || '';
+      fVideo.value = op.video || '';
+      updateVideoBadge();
+
+      formHeading.textContent = 'Modifica opera #' + (idx + 1);
+      btnSave.textContent = 'Salva modifiche';
+      btnCancel.style.display = 'inline-flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderList();
+    }
+
+    function moveItem(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= data.opere.length) return;
+      const tmp = data.opere[idx];
+      data.opere[idx] = data.opere[target];
+      data.opere[target] = tmp;
+      if (editingIndex === idx) editingIndex = target;
+      renderList();
+    }
+
+    function deleteItem(idx) {
+      if (!confirm('Vuoi eliminare "' + data.opere[idx].titolo + '"?')) return;
+      data.opere.splice(idx, 1);
+      if (editingIndex === idx) resetForm();
+      renderList();
+      showStatus('Opera rimossa');
+    }
+
+    function renderList() {
+      countOpere.textContent = data.opere.length;
+      itemList.innerHTML = '';
+
+      if (data.opere.length === 0) {
+        itemList.innerHTML = '<p class="hint">Nessuna opera caricata. Usa "Importa contenuti.json" oppure compila il modulo a sinistra.</p>';
+        return;
+      }
+
+      data.opere.forEach((op, idx) => {
+        const card = document.createElement('div');
+        card.className = 'item-card' + (idx === editingIndex ? ' editing' : '');
+
+        const imgInfo = op.immagine ? 'Img: ' + op.immagine : 'Img: segnaposto automatico';
+        const vidInfo = op.video ? ' • Video: presente' : '';
+
+        card.innerHTML = `
+          <div class="item-meta">${escapeHtml(op.anno || '')}${op.sala ? ' — ' + escapeHtml(op.sala) : ''}</div>
+          <div class="item-title">${idx + 1}. ${escapeHtml(op.titolo || '')}</div>
+          <div class="item-tags">${escapeHtml(imgInfo + vidInfo)}</div>
+          <div class="item-actions"></div>
+        `;
+
+        const actions = card.querySelector('.item-actions');
+
+        const bEdit = makeBtn('Modifica', 'small', () => startEdit(idx));
+        const bUp = makeBtn('↑', 'small', () => moveItem(idx, -1));
+        const bDown = makeBtn('↓', 'small', () => moveItem(idx, 1));
+        const bDel = makeBtn('Elimina', 'small danger', () => deleteItem(idx));
+        bUp.disabled = idx === 0;
+        bDown.disabled = idx === data.opere.length - 1;
+
+        actions.append(bEdit, bUp, bDown, bDel);
+        itemList.appendChild(card);
+      });
+    }
+
+    function makeBtn(label, cls, fn) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = cls;
+      b.textContent = label;
+      b.addEventListener('click', fn);
+      return b;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Esportazione e importazione JSON
+    document.getElementById('btn-download').addEventListener('click', () => {
+      const jsonStr = JSON.stringify(data, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'contenuti.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showStatus('File contenuti.json scaricato!');
+    });
+
+    document.getElementById('btn-copy').addEventListener('click', async () => {
+      const jsonStr = JSON.stringify(data, null, 2);
+      try {
+        await navigator.clipboard.writeText(jsonStr);
+        showStatus('JSON copiato! Incollalo su GitHub in contenuti.json');
+      } catch (_) {
+        prompt('Copia manualmente il testo JSON qui sotto:', jsonStr);
+      }
+    });
+
+    document.getElementById('file-import').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !Array.isArray(parsed.opere)) {
+            throw new Error('Formato non valido');
+          }
+          data = parsed;
+          resetForm();
+          showStatus('Importate ' + data.opere.length + ' opere!');
+        } catch (_) {
+          alert('Il file selezionato non è un contenuti.json valido.');
+        }
+      };
+      reader.readAsText(file);
+    });
+  </script>
+</body>
+</html>

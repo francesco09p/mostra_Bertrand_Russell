@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Bertrand Russell (1872–1970) – Mostra Virtuale 3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Schermata di caricamento -->
+  <div id="loading-screen" class="overlay-screen" role="status" aria-live="polite">
+    <div class="loading-box">
+      <p class="loading-subtitle">Mostra Virtuale</p>
+      <h1>Bertrand Russell</h1>
+      <p class="loading-years">1872 – 1970</p>
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loading-status">Allestimento della galleria in corso…</p>
+    </div>
+  </div>
+
+  <!-- Contenitore scena 3D -->
+  <div id="canvas-container" aria-label="Sala espositiva 3D interattiva"></div>
+
+  <!-- Barra superiore discreta -->
+  <header id="hud-top">
+    <div class="hud-title-group">
+      <span class="hud-brand">Bertrand Russell</span>
+      <span id="hud-room" class="hud-room">Galleria</span>
+    </div>
+    <button id="btn-help" class="hud-btn" type="button" aria-label="Mostra istruzioni comandi">
+      ? Comandi
+    </button>
+  </header>
+
+  <!-- Suggerimento breve in basso al centro -->
+  <div id="hud-hint" aria-hidden="true">Tocca o clicca un quadro per esplorarlo</div>
+
+  <!-- Joystick virtuale (visibile su dispositivi touch come iPad, iPhone, Android) -->
+  <div id="joystick-zone" class="hidden" aria-label="Controllo movimento">
+    <div id="joystick-base">
+      <div id="joystick-stick"></div>
+    </div>
+  </div>
+
+  <!-- Guida rapida al primo avvio -->
+  <div id="help-overlay" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="help-card">
+      <h2 id="help-title">Benvenuto nella mostra</h2>
+      <p class="help-intro">
+        Esplora la vita e le opere del filosofo e matematico <strong>Bertrand Russell</strong> muovendoti liberamente nella galleria.
+      </p>
+
+      <div class="help-grid">
+        <div class="help-section">
+          <h3>Computer</h3>
+          <ul>
+            <li><strong>Muoviti:</strong> tasti <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> oppure le <strong>frecce</strong></li>
+            <li><strong>Guardati intorno:</strong> trascina con il mouse</li>
+            <li><strong>Apri un'opera:</strong> clicca sul quadro</li>
+          </ul>
+        </div>
+        <div class="help-section">
+          <h3>iPad e Smartphone</h3>
+          <ul>
+            <li><strong>Muoviti:</strong> usa il <strong>joystick</strong> in basso a sinistra</li>
+            <li><strong>Guardati intorno:</strong> trascina con un dito sullo schermo</li>
+            <li><strong>Apri un'opera:</strong> tocca brevemente un quadro</li>
+          </ul>
+        </div>
+      </div>
+
+      <button id="btn-start" class="primary-btn" type="button">Inizia la visita</button>
+    </div>
+  </div>
+
+  <!-- Pannello dettaglio opera -->
+  <div id="artwork-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="modal-year" class="modal-year"></span>
+          <span id="modal-room" class="modal-room-badge"></span>
+          <h2 id="modal-title"></h2>
+        </div>
+        <button id="btn-close-modal" class="close-btn" type="button" aria-label="Chiudi scheda opera">
+          ✕ Chiudi
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-image-wrapper">
+          <img id="modal-image" src="" alt="">
+        </div>
+
+        <p id="modal-text" class="modal-text"></p>
+
+        <div id="modal-video-section" class="modal-video-section hidden">
+          <h3 class="video-heading">Approfondimento video</h3>
+          <div id="modal-video-container" class="video-container"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
