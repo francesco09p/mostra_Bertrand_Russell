@@ -1,53 +1,53 @@
 {
-  "titoloMostra": "Bertrand Russell (1872–1970)",
-  "opere": [
-    {
-      "titolo": "Una nascita in Galles",
-      "anno": "1872",
-      "sala": "Sala 1 – Logica e Matematica",
-      "testo": "Bertrand Arthur William Russell nasce il 18 maggio 1872 a Ravenscroft, vicino a Trellech, nel Galles, all'interno di una delle più influenti famiglie aristocratiche britanniche: il nonno paterno, Lord John Russell, era stato due volte Primo Ministro del Regno Unito e promotore di importanti riforme liberali. L'infanzia di Bertrand è però segnata da lutti precoci: nel 1874 perde la madre e la sorella per difterite, e due anni più tardi muore anche il padre. Affidato alle cure dei nonni paterni, cresce nella grande residenza di Pembroke Lodge, immersa nel verde di Richmond Park. L'educazione impartita dalla nonna è austera, solitaria e profondamente puritana, ma la ricca biblioteca del nonno diventa per il giovane Bertrand il primo spazio di libertà. A undici anni, guidato dal fratello maggiore Frank, scopre gli Elementi di Euclide: nella sua autobiografia ricorderà quell'incontro come uno degli eventi più folgoranti della vita, «abbagliante come il primo amore». Da quella fascinazione per il rigore dimostrativo nasce la ricerca della certezza che guiderà l'intera sua opera filosofica.",
-      "immagine": "1.webp",
-      "video": ""
-    },
-    {
-      "titolo": "Il paradosso di Russell",
-      "anno": "1901",
-      "sala": "Sala 1 – Logica e Matematica",
-      "testo": "Nella primavera del 1901, mentre studia la teoria degli insiemi di Georg Cantor e il progetto logico di Gottlob Frege, Bertrand Russell individua una contraddizione tanto semplice nella formulazione quanto devastante nelle conseguenze. Si chiede se l'insieme di tutti gli insiemi che non contengono sé stessi come elemento appartenga oppure no a sé stesso: se vi appartiene, viola la propria definizione e quindi non può appartenervi; se non vi appartiene, soddisfa la definizione e dunque deve appartenervi. Per spiegare il rompicapo al grande pubblico si userà spesso l'esempio del barbiere del villaggio che rade tutti e soli gli uomini che non si radono da soli: chi rade il barbiere? Nel giugno 1902 Russell comunica la scoperta a Frege, proprio mentre il secondo volume dei Principi dell'aritmetica del logico tedesco è in stampa. Frege accoglie la critica con straordinaria onestà intellettuale, ammettendo in appendice che le fondamenta del proprio edificio erano state scosse. Quell'antinomia apre la grande crisi dei fondamenti della matematica e dà impulso alla logica assiomatica moderna.",
-      "immagine": "2.jpg",
-      "video": ""
-    },
-    {
-      "titolo": "Principia Mathematica",
-      "anno": "1910–1913",
-      "sala": "Sala 1 – Logica e Matematica",
-      "testo": "Pubblicati in tre monumentali volumi tra il 1910 e il 1913 dalla Cambridge University Press, i Principia Mathematica sono il frutto di dieci anni di lavoro intenso e quotidiano di Bertrand Russell insieme al suo ex maestro Alfred North Whitehead. L'opera incarna il programma del logicismo: dimostrare che tutta la matematica pura può essere dedotta rigorosamente da un ristretto numero di assiomi e concetti puramente logici, senza ricorrere all'intuizione. Per scongiurare paradossi come quello scoperto nel 1901, Russell elabora la teoria dei tipi, che organizza gli oggetti matematici in una gerarchia ordinata impedendo i circoli viziosi autoreferenziali. Il livello di precisione simbolica è così estremo che occorrono centinaia di pagine dense di formule prima di poter stabilire formalmente l'aritmetica elementare e giungere alla celebre dimostrazione che 1 + 1 = 2. Sebbene nel 1931 i teoremi di incompletezza di Kurt Gödel mostrino i limiti intrinseci di ogni sistema formale onnicomprensivo, i Principia restano una pietra miliare per la logica matematica, la filosofia analitica e la nascita della futura informatica teorica.",
-      "immagine": "3.jpg",
-      "video": ""
-    },
-    {
-      "titolo": "Pacifismo e prigione",
-      "anno": "1916–1918",
-      "sala": "Sala 2 – Impegno Civile e Pace",
-      "testo": "Allo scoppio della Prima guerra mondiale, nel 1914, Bertrand Russell si schiera contro il clima nazionalista dominante, denunciando l'assurdità del conflitto e aderendo alla No-Conscription Fellowship a difesa degli obiettori di coscienza. La sua opposizione pubblica gli costa caro: nel 1916 viene multato per aver scritto un volantino in sostegno di un obiettore incarcerato, subisce il licenziamento dal Trinity College di Cambridge e si vede negare il passaporto dal governo britannico per impedirgli di tenere conferenze ad Harvard. Nel 1918 un suo articolo sul periodico pacifista The Tribunal, fortemente critico verso la prosecuzione della guerra, gli vale una condanna a sei mesi di reclusione nel carcere londinese di Brixton. Grazie al regime di prima divisione ottiene di poter leggere e scrivere in cella: anziché piegarsi, trasforma la detenzione in un periodo di straordinaria lucidità, redigendo l'Introduzione alla filosofia matematica e abbozzando L'analisi della mente. Quel carcere diventa il simbolo della sua incrollabile indipendenza di coscienza.",
-      "immagine": "4.jpg",
-      "video": ""
-    },
-    {
-      "titolo": "Il Nobel per la letteratura",
-      "anno": "1950",
-      "sala": "Sala 2 – Impegno Civile e Pace",
-      "testo": "Nel 1950 l'Accademia di Svezia assegna a Bertrand Russell il Premio Nobel per la letteratura «in riconoscimento dei suoi scritti variegati e significativi in cui si fa paladino degli ideali umanitari e della libertà di pensiero». La scelta suscita grande attenzione perché premia un filosofo e matematico anziché un romanziere o un poeta, consacrando la limpidezza stilistica di una prosa capace di rendere accessibili i temi più complessi senza mai sacrificare il rigore. Opere come La conquista della felicità, Matrimonio e morale e la celebre Storia della filosofia occidentale avevano già conquistato milioni di lettori in tutto il mondo grazie a uno stile elegante, ironico e anticonformista. Nella conferenza tenuta a Stoccolma l'11 dicembre 1950, intitolata Quali desideri sono politicamente importanti?, Russell analizza con acume le passioni che muovono la storia umana — dall'avidità alla brama di potere — invitando a contrapporre al fanatismo l'esercizio quotidiano della ragione, della tolleranza e della simpatia verso il prossimo.",
-      "immagine": "5.jpg",
-      "video": ""
-    },
-    {
-      "titolo": "Il Manifesto Russell-Einstein",
-      "anno": "1955",
-      "sala": "Sala 2 – Impegno Civile e Pace",
-      "testo": "Il 9 luglio 1955, alla Caxton Hall di Londra, Bertrand Russell presenta alla stampa mondiale un documento destinato a segnare la storia del Novecento: il Manifesto Russell-Einstein. Nel pieno della Guerra Fredda, poco dopo i devastanti test termonucleari nell'atollo di Bikini, Russell redige un appello accorato sui pericoli della bomba all'idrogeno e ottiene la firma di Albert Einstein appena pochi giorni prima della sua morte, insieme a quella di altri nove scienziati di primissimo piano, tra cui Max Born, Linus Pauling e Józef Rotblat. Il Manifesto non si rivolge a una singola nazione o fazione ideologica, ma parla «come esseri umani a esseri umani», pronunciando un monito rimasto celebre: «Ricordate la vostra umanità e dimenticate il resto». Chiedendo ai governi di rinunciare alla guerra come strumento di risoluzione delle controversie internazionali, il documento dà vita nel 1957 alle Conferenze Pugwash su Scienza e Affari Mondiali, un ponte di dialogo tra scienziati di Est e Ovest che nel 1995 riceverà il Premio Nobel per la pace.",
-      "immagine": "6.jpg",
-      "video": ""
-    }
-  ]
+"titoloMostra": "Bertrand Russell (1872–1970)",
+"opere": [
+{
+"titolo": "Una nascita in Galles",
+"anno": "1872",
+"sala": "Sala 1 – Logica e Matematica",
+"testo": "Bertrand Arthur William Russell nasce il 18 maggio 1872 a Ravenscroft, vicino a Trellech, nel Galles, in una delle famiglie aristocratiche più influenti del Regno Unito. Nonostante le origini nobili, la sua infanzia è segnata da lutti precoci: perde madre, sorella e padre da piccolissimo e cresce dai nonni a Pembroke Lodge, in un ambiente molto rigido e solitario. A undici anni scopre gli Elementi di Euclide nella biblioteca di famiglia e nella sua autobiografia descrive quel momento come «abbagliante come il primo amore». Ci ha colpito molto il contrasto tra la ricchezza della sua famiglia e la solitudine in cui è cresciuto: fa strano pensare che un ragazzo di quell'età abbia trovato la propria libertà proprio nella matematica. A scuola spesso la vediamo solo come una materia da studiare per le verifiche, mentre per lui è stata una vera via di fuga e l'inizio della sua ricerca di qualcosa di solido a cui aggrapparsi.",
+"immagine": "1.webp",
+"video": ""
+},
+{
+"titolo": "Il paradosso di Russell",
+"anno": "1901",
+"sala": "Sala 1 – Logica e Matematica",
+"testo": "Nella primavera del 1901, studiando la teoria degli insiemi di Georg Cantor e il lavoro logico di Gottlob Frege, Russell scopre una contraddizione semplice ma devastante: si chiede se l'insieme di tutti gli insiemi che non contengono sé stessi appartenga o no a sé stesso, generando un corto circuito logico (spesso spiegato con l'esempio del barbiere che rade solo chi non si rade da solo). Quando nel 1902 scrive a Frege, il logico tedesco sta per mandare in stampa il suo libro, ma ammette onestamente che le fondamenta del proprio lavoro sono state scosse. Quello che ci ha colpito di più è come una domanda apparentemente da indovinello sia riuscita a mettere in crisi l'intera matematica. Inoltre ammiriamo tantissimo l'onestà di Frege: oggi quasi nessuno ammette di aver sbagliato, figuriamoci dopo anni di lavoro, e invece il progresso nasce proprio dal saper accettare le critiche.",
+"immagine": "2.jpg",
+"video": ""
+},
+{
+"titolo": "Principia Mathematica",
+"anno": "1910–1913",
+"sala": "Sala 1 – Logica e Matematica",
+"testo": "Pubblicati in tre volumi tra il 1910 e il 1913, i Principia Mathematica sono il frutto di dieci anni di lavoro di Russell insieme ad Alfred North Whitehead. Il loro obiettivo era dimostrare che tutta la matematica può essere costruita partendo solo dalla logica pura, introducendo la teoria dei tipi per evitare nuovi paradossi. Il rigore è così estremo che servono centinaia di pagine di formule prima di dimostrare formalmente che 1 + 1 = 2. Sinceramente, all'inizio ci è sembrata una cosa quasi assurda: passare dieci anni a riempire pagine di simboli per dimostrare qualcosa che sappiamo dalle elementari. Però, pensandoci bene, ci ha colpito la loro determinazione nel non dare nulla per scontato e soprattutto il fatto che da un lavoro così astratto siano nate le basi della logica moderna e dell'informatica, cioè della tecnologia che usiamo tutti i giorni.",
+"immagine": "3.jpg",
+"video": ""
+},
+{
+"titolo": "Pacifismo e prigione",
+"anno": "1916–1918",
+"sala": "Sala 2 – Impegno Civile e Pace",
+"testo": "Durante la Prima guerra mondiale Russell si schiera apertamente contro il conflitto e la coscrizione obbligatoria, difendendo gli obiettori di coscienza. Questa scelta gli costa molto cara: viene multato, licenziato dal Trinity College di Cambridge, gli viene negato il passaporto e nel 1918 finisce per sei mesi nel carcere di Brixton. Anche in cella, però, non si arrende e riesce a scrivere l'Introduzione alla filosofia matematica. Questa è forse la tappa che ci ha colpito di più a livello umano: parlare di pace quando sono tutti d'accordo è facile, ma difendere le proprie idee quando rischi il lavoro, la reputazione e persino la prigione richiede un coraggio enorme. Secondo noi dimostra una coerenza rarissima e fa capire quanto possa essere forte la libertà di pensiero anche nei momenti peggiori.",
+"immagine": "4.jpg",
+"video": ""
+},
+{
+"titolo": "Il Nobel per la letteratura",
+"anno": "1950",
+"sala": "Sala 2 – Impegno Civile e Pace",
+"testo": "Nel 1950 l'Accademia di Svezia assegna a Russell il Premio Nobel per la letteratura per i suoi scritti dedicati agli ideali umanitari e alla libertà di pensiero. Con libri come La conquista della felicità e la Storia della filosofia occidentale, Russell riesce a portare la filosofia fuori dalle università usando uno stile chiaro, elegante e spesso ironico. Nel discorso a Stoccolma invita a contrapporre al fanatismo l'uso quotidiano della ragione e della tolleranza. Non ci saremmo mai aspettati che un matematico vincesse il Nobel per la letteratura, e la cosa ci piace molto: sfata l'idea che per essere «profondi» si debba scrivere in modo complicato e incomprensibile. Secondo noi la vera intelligenza sta proprio nel riuscire a spiegare cose difficili in modo chiaro, così che possano servire davvero nella vita di tutti i giorni.",
+"immagine": "5.jpg",
+"video": ""
+},
+{
+"titolo": "Il Manifesto Russell-Einstein",
+"anno": "1955",
+"sala": "Sala 2 – Impegno Civile e Pace",
+"testo": "Il 9 luglio 1955, nel pieno della Guerra Fredda, Russell presenta a Londra il Manifesto Russell-Einstein, un appello contro il pericolo delle armi nucleari firmato da Albert Einstein pochi giorni prima di morire e da altri nove scienziati. Il documento non si rivolge a una singola fazione politica, ma all'intera umanità con la frase celebre: «Ricordate la vostra umanità e dimenticate il resto», dando poi vita alle Conferenze Pugwash per il disarmo. Leggere questa storia oggi ci ha fatto riflettere parecchio, perché purtroppo la paura delle guerre e delle tensioni internazionali è ancora molto attuale. Quella frase finale ci è rimasta davvero impressa: è semplicissima ma potentissima, perché ci ricorda che prima dei confini, delle bandiere e delle ideologie siamo tutti esseri umani che condividono lo stesso pianeta.",
+"immagine": "6.jpg",
+"video": ""
+}
+]
 }
